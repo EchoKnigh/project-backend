@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-zinc-900 text-white p-10">
+
+    <div class="flex justify-between items-center">
+        <h2 class="text-3xl font-bold">Hello, <%= user.name %> 👋</h2>
+        <a href="/logout" class="px-4 py-2 bg-red-600 rounded-md hover:bg-red-700">Logout</a>
+    </div>
+
+    <div class="mt-10">
+        <h3 class="text-xl mb-3">Create a New Post</h3>
+
+        <form method="post" action="/post" class="space-y-3">
+            <textarea name="content" class="w-1/2 p-3 bg-zinc-800 border border-zinc-700 rounded-lg h-28 outline-none"></textarea>
+            <button class="bg-blue-600 px-4 py-2 rounded-md hover:bg-blue-700">Post</button>
+        </form>
+    </div>
+
+    <h3 class="mt-16 text-xl text-zinc-400">Your Posts</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-5">
+
+        <% user.posts.reverse().forEach(post => { %>
+            <div class="bg-zinc-800 p-5 rounded-xl border border-zinc-700 shadow">
+
+                <h4 class="text-blue-400">@<%= user.username %></h4>
+
+                <p class="mt-2"><%= post.content %></p>
+
+                <p class="text-sm mt-3 text-zinc-400"><%= post.likes.length %> likes</p>
+
+                <div class="flex gap-5 mt-3">
+                    <a href="/like/<%= post._id %>" class="text-blue-400 hover:underline">
+                        <%= post.likes.indexOf(user._id) === -1 ? "Like" : "Unlike" %>
+                    </a>
+
+                    <a href="/edit/<%= post._id %>" class="text-yellow-400 hover:underline">Edit</a>
+                </div>
+            </div>
+        <% }) %>
+
+    </div>
+
+</body>
+</html>
